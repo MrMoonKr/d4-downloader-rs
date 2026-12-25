@@ -1,0 +1,27 @@
+[package]
+name = "d4-downloader"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98"
+description = "Download Diablo IV's files from Blizzard's CDN"
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+binrw = "0.15.2"
+cascette-crypto = { git = "https://github.com/wowemulation-dev/cascette-rs", rev = "c22dfbd3bedc0f14c812ce69b5555ac85f039c89" }
+cascette-formats = { git = "https://github.com/wowemulation-dev/cascette-rs", rev = "c22dfbd3bedc0f14c812ce69b5555ac85f039c89" }
+fs4 = "0.13"
+reqwest = { version = "0.13", default-features = false, features = ["blocking"] }
+
+# A result is kept in a variable before it is returned, for a debugger to show (see CLAUDE.md).
+[lints.clippy]
+let_and_return = "allow"
+
+# This crate is not optimized, so a debugger shows every local variable. Inflating and hashing are most of the work
+# and are done by the dependencies, which stay optimized.
+[profile.dev]
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 3

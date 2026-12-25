@@ -22,3 +22,11 @@ rustc-ice-*.txt
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# Downloaded files, manifests and indexes
+/.cache
+# Personal settings, made by `d4-downloader init`
+/config.ini
+# Decryption keys, downloaded from the community
+/keys.txt
+__pycache__/
